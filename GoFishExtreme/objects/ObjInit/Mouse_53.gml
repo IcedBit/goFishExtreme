@@ -100,7 +100,17 @@ if target != noone
 			if !ScrFindCard(global.selectedCard.cardType, ObjCard, ObjOppCard, global.currentDeck, global.oppDeck)
 			{	
 				ScrDrawPlayer()
-				if ds_list_find_value(global.currentDeck, ds_list_size(global.currentDeck) - 1).cardType == global.selectedCard.cardType {global.yourTurn = true}
+				if ds_list_find_value(global.currentDeck, ds_list_size(global.currentDeck) - 1).cardType == global.selectedCard.cardType 
+				{
+					with (ObjFish)
+					{
+						image_index = 3
+						image_xscale = 1.2
+						image_yscale = 1.2
+						alarm[2] = 60	
+					}
+					global.yourTurn = true
+				}
 				else {global.yourTurn = false}
 			}
 			array_push(global.memCardHad, [global.selectedCard.cardType, 5])

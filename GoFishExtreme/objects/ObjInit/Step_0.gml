@@ -49,13 +49,44 @@ if ds_exists(global.currentDeck, ds_type_list)
 	{
 		if array_length(numOfTypes[i]) >= 4
 		{
+			global.playScore++
 			for (var j = 0; j < 4; j++)
 			{
 				var index = numOfTypes[i][j]
-				instance_create_layer(index.x, index.y, "Discards", ObjBook, {cardType: index.cardType})
+				instance_create_layer(index.x, index.y, "Discards", ObjBook, {cardType: index.cardType, cardId: global.playScore})
 				ds_list_delete(global.currentDeck, ds_list_find_index(global.currentDeck, index))
 				instance_destroy(index)
 			}
 		}
+	}
+	
+	numOfTypes = array_create(20)
+	for (var i = 0; i < 20; i++)
+	{
+		numOfTypes[i] = []
+	}
+	for (var i = 0; i < ds_list_size(global.oppDeck); i++)
+	{
+		array_push(numOfTypes[ds_list_find_value(global.oppDeck, i).cardType], ds_list_find_value(global.oppDeck, i))
+	}
+	for (var i = 0; i < 20; i++)
+	{
+		if array_length(numOfTypes[i]) >= 4
+		{
+			global.oppScore++
+			for (var j = 0; j < 4; j++)
+			{
+				var index = numOfTypes[i][j]
+				instance_create_layer(index.x, index.y, "Discards", ObjBook, {cardType: index.cardType, cardId: -global.oppScore})
+				ds_list_delete(global.oppDeck, ds_list_find_index(global.oppDeck, index))
+				instance_destroy(index)
+			}
+		}
+	}
+	
+	if global.yourTurn && ds_list_size(global.currentDeck) == 0
+	{
+		ScrDrawPlayer()
+		global.yourTurn = false
 	}
 }

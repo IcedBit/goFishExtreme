@@ -24,6 +24,10 @@
     {"$GMSpriteFrame":"v1","%Name":"dfbacbe0-37c5-4017-8147-ec2ef1b03daf","name":"dfbacbe0-37c5-4017-8147-ec2ef1b03daf","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"97d67d33-3ed4-4ecc-b7c9-7ce778f60203","name":"97d67d33-3ed4-4ecc-b7c9-7ce778f60203","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
     {"$GMSpriteFrame":"v1","%Name":"79661d12-d211-4cda-90c6-0ce6cbba93d8","name":"79661d12-d211-4cda-90c6-0ce6cbba93d8","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"e19f8580-32ee-47f6-bee8-6fb2e3430869","name":"e19f8580-32ee-47f6-bee8-6fb2e3430869","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"d45cdc3b-b346-463d-be11-2fa385cbcd8c","name":"d45cdc3b-b346-463d-be11-2fa385cbcd8c","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"36810513-241a-4e3b-a610-50e496ed6aa2","name":"36810513-241a-4e3b-a610-50e496ed6aa2","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
+    {"$GMSpriteFrame":"v1","%Name":"dfc8761a-abc6-423c-863b-92dfadfbeb13","name":"dfc8761a-abc6-423c-863b-92dfadfbeb13","resourceType":"GMSpriteFrame","resourceVersion":"2.0",},
   ],
   "gridX":0,
   "gridY":0,
@@ -60,7 +64,7 @@
     },
     "eventStubScript":null,
     "eventToFunction":{},
-    "length":12.0,
+    "length":16.0,
     "lockOrigin":false,
     "moments":{
       "$KeyframeStore<MomentsEventKeyframe>":"",
@@ -115,6 +119,18 @@
             {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
                 "0":{"$SpriteFrameKeyframe":"","Id":{"name":"79661d12-d211-4cda-90c6-0ce6cbba93d8","path":"sprites/SprCards/SprCards.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
               },"Disabled":false,"id":"6075e393-165a-442c-8f02-e950e1a0b9a1","IsCreationKey":false,"Key":11.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"e19f8580-32ee-47f6-bee8-6fb2e3430869","path":"sprites/SprCards/SprCards.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"6b1bf85c-27dd-4448-9bdc-25b0c8c7a236","IsCreationKey":false,"Key":12.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"d45cdc3b-b346-463d-be11-2fa385cbcd8c","path":"sprites/SprCards/SprCards.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"a614380f-ae8a-4bfc-9df0-67c4bdd7667b","IsCreationKey":false,"Key":13.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"36810513-241a-4e3b-a610-50e496ed6aa2","path":"sprites/SprCards/SprCards.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"5b986cae-4d5f-4ac7-858d-259dd4c4c6d6","IsCreationKey":false,"Key":14.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
+            {"$Keyframe<SpriteFrameKeyframe>":"","Channels":{
+                "0":{"$SpriteFrameKeyframe":"","Id":{"name":"dfc8761a-abc6-423c-863b-92dfadfbeb13","path":"sprites/SprCards/SprCards.yy",},"resourceType":"SpriteFrameKeyframe","resourceVersion":"2.0",},
+              },"Disabled":false,"id":"8fddb7c9-d16f-44fa-b4b2-f54971882c08","IsCreationKey":false,"Key":15.0,"Length":1.0,"resourceType":"Keyframe<SpriteFrameKeyframe>","resourceVersion":"2.0","Stretch":false,},
           ],"resourceType":"KeyframeStore<SpriteFrameKeyframe>","resourceVersion":"2.0",},"modifiers":[],"name":"frames","resourceType":"GMSpriteFramesTrack","resourceVersion":"2.0","spriteId":null,"trackColour":0,"tracks":[],"traits":0,},
     ],
     "visibleRange":null,

@@ -8,7 +8,10 @@ global.selectedCard = noone
 
 global.yourTurn = true
 
-for (var i = 0; i < 11; i++)
+global.playScore = 0
+global.oppScore = 0
+
+for (var i = 0; i < 16; i++)
 {
 	array_push(global.deck, i, i, i, i)
 }
@@ -16,7 +19,7 @@ show_debug_message(string(global.deck))
 global.deck = array_shuffle(global.deck)
 show_debug_message(string(global.deck))
 
-for (var i = 0; i < 44; i++)
+for (var i = 0; i < 64; i++)
 {
 	global.deck[i] = instance_create_layer(0, 0, "DrawCards", ObjDrawCards, {cardId: i, cardType: global.deck[i]})
 }
