@@ -37,10 +37,12 @@ if target != noone
 			{
 				if global.selectedCard.cardType == 2
 				{
+					//rubic cube
 					ScrShuffleDeck()
 				}
 				else if global.selectedCard.cardType == 6
 				{
+					//wheel of forutne
 					if choose(true, false)
 					{
 						for (var i = 0; i < irandom(2)+1; i++)
@@ -62,6 +64,33 @@ if target != noone
 							}
 						}
 					}
+				}
+				else if global.selectedCard.cardType == 7
+				{
+					//hermit
+				}
+				else if global.selectedCard.cardType == 5
+				{
+					//tower
+					for (var i = 0; i < 3; i++)
+					{
+						if ds_list_size(global.currentDeck) > 0
+						{
+							var currentInstance = global.currentDeck[| irandom(ds_list_size(global.currentDeck) - 1)]
+							if (currentInstance != global.selectedCard)
+							{
+								ScrDiscardCard(currentInstance)
+							}
+						}
+					}
+					for (var i = 0; i < 3; i++)
+					{
+						ScrDrawPlayer()
+					}
+				}
+				else if global.selectedCard.cardType == 4
+				{
+					//raccoon
 				}
 				ScrDiscardCard(global.selectedCard)
 			}
