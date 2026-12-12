@@ -36,7 +36,11 @@ if ds_exists(global.currentDeck, ds_type_list)
 		}
 	}
 	
-	/*var numOfTypes = array_create(20, array_create(0))
+	var numOfTypes = array_create(20)
+	for (var i = 0; i < 20; i++)
+	{
+		numOfTypes[i] = []
+	}
 	for (var i = 0; i < ds_list_size(global.currentDeck); i++)
 	{
 		array_push(numOfTypes[ds_list_find_value(global.currentDeck, i).cardType], ds_list_find_value(global.currentDeck, i))
@@ -54,5 +58,5 @@ if ds_exists(global.currentDeck, ds_type_list)
 			}
 		}
 	}
-	show_debug_message(string(numOfTypes)) */
+	show_debug_message(string(numOfTypes))
 }
