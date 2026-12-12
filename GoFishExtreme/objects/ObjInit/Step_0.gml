@@ -49,9 +49,9 @@ if ds_exists(global.currentDeck, ds_type_list)
 	{
 		if array_length(numOfTypes[i]) >= 4
 		{
-			for (var n = 0; n < 4; n++)
+			for (var j = 0; j < 4; j++)
 			{
-				var index = numOfTypes[i][n]
+				var index = numOfTypes[i][j]
 				instance_create_layer(index.x, index.y, "Discards", ObjBook, {cardType: index.cardType})
 				ds_list_delete(global.currentDeck, ds_list_find_index(global.currentDeck, index))
 				instance_destroy(index)
