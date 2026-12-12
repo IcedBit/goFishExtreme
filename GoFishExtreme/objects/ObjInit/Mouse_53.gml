@@ -35,11 +35,35 @@ if target != noone
 			var targetId = ds_list_find_index(global.currentDeck, global.selectedCard.id)
 			if instance_exists(global.currentDeck[| targetId])
 			{
-				var currentInstance = instance_create_layer(global.selectedCard.x, global.selectedCard.y, "Discards", ObjDiscards, {cardType: global.selectedCard.cardType, cardId: array_length(global.discard)})
-				array_push(global.discard, currentInstance)
-				instance_destroy(global.currentDeck[| targetId])
-				global.selectedCard = noone
-				ds_list_delete(global.currentDeck, targetId)
+				if global.selectedCard.cardType == 2
+				{
+					ScrShuffleDeck()
+				}
+				else if global.selectedCard.cardType == 6
+				{
+					if choose(true, false)
+					{
+						for (var i = 0; i < irandom(2)+1; i++)
+						{
+							ScrDrawPlayer()
+						}
+					}
+					else
+					{
+						for (var i = 0; i < irandom(2)+1; i++)
+						{
+							if ds_list_size(global.currentDeck) > 0
+							{
+								var currentInstance = global.currentDeck[| irandom(ds_list_size(global.currentDeck) - 1)]
+								if (currentInstance != global.selectedCard)
+								{
+									ScrDiscardCard(currentInstance)
+								}
+							}
+						}
+					}
+				}
+				ScrDiscardCard(global.selectedCard)
 			}
 		}
 		else if buttonPressed == 0
