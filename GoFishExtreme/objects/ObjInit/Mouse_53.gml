@@ -50,6 +50,7 @@ if target != noone
 				if ds_list_find_value(global.currentDeck, ds_list_size(global.currentDeck) - 1).cardType == global.selectedCard.cardType {global.yourTurn = true}
 				else {global.yourTurn = false}
 			}
+			array_push(global.memCardHad, [global.selectedCard.cardType, 5])
 		}
 		global.selectedCard = noone
 	}
@@ -72,7 +73,7 @@ if target != noone
 					flipped = true
 					sprite_index = SprCards
 					image_index = cardType
-				
+
 				}
 			}
 		}
