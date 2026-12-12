@@ -45,7 +45,7 @@ if ds_exists(global.currentDeck, ds_type_list)
 	{
 		array_push(numOfTypes[ds_list_find_value(global.currentDeck, i).cardType], ds_list_find_value(global.currentDeck, i))
 	}
-	for (var i = 0; i < 20; i++) //starting here it breaks, please help
+	for (var i = 0; i < 20; i++)
 	{
 		if array_length(numOfTypes[i]) >= 4
 		{
@@ -58,5 +58,4 @@ if ds_exists(global.currentDeck, ds_type_list)
 			}
 		}
 	}
-	show_debug_message(string(numOfTypes))
 }
