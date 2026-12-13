@@ -89,4 +89,10 @@ if ds_exists(global.currentDeck, ds_type_list)
 		ScrDrawPlayer()
 		global.yourTurn = false
 	}
+	
+	if ds_list_size(global.currentDeck) == 0 && ds_list_size(global.oppDeck) == 0 && array_length(global.deck) == 0
+	{
+		if global.playScore > global.oppScore {room_goto(Room3)}
+		else {room_goto(Room4)}
+	}
 }

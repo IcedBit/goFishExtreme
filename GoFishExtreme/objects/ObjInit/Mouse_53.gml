@@ -149,12 +149,17 @@ if target != noone
 						image_yscale = 1.2
 						alarm[2] = 60	
 					}
+					audio_play_sound(SndYay, 10, false)
 					global.yourTurn = true
 				}
-				else {global.yourTurn = false}
+				else
+				{
+					audio_play_sound(SndBoo, 10, false)
+					global.yourTurn = false
+					ScrDiscardToDeck()
+				}
 			}
-			array_push(global.memCardHad, [global.selectedCard.cardType, 5])
-			if !global.yourTurn
+			else
 			{
 				with (ObjFish)
 				{
@@ -162,8 +167,10 @@ if target != noone
 					image_xscale = 1.2
 					image_yscale = 1.2
 					alarm[2] = 60	
-				}	
+				}
+				audio_play_sound(SndYay, 10, false)
 			}
+			array_push(global.memCardHad, [global.selectedCard.cardType, 5])
 		}
 		global.selectedCard = noone
 	}
