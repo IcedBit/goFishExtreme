@@ -6,6 +6,9 @@ global.oppDeck = ds_list_create()
 global.discard = array_create(0)
 global.selectedCard = noone
 
+global.cardTakes = 0
+global.cardFlipDecay = []
+
 global.yourTurn = true
 
 global.playScore = 0

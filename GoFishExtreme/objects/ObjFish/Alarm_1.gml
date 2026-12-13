@@ -82,5 +82,4 @@ else
 	}
 }
 array_push(global.memCardNot, [target, 5])
-show_debug_message(string(global.memCardNot))
 // more will be done 

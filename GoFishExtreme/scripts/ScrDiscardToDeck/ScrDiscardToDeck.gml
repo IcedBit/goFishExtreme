@@ -9,10 +9,10 @@ function ScrDiscardToDeck(){
 		currentInstance.depth = -currentInstance.cardId
 		show_debug_message(currentInstance.targetY)
 	}
-	array_foreach(global.deck, function(v, i)
-	{
-		show_debug_message("{0}: {1}", i, v)
-	})
-	show_debug_message(array_length(global.deck))
+	//array_foreach(global.deck, function(v, i)
+	//{
+	//	show_debug_message("{0}: {1}", i, v)
+	//})
+	//show_debug_message(array_length(global.deck))
 	global.discard = []
 }

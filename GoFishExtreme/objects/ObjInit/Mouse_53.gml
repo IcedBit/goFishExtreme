@@ -17,7 +17,7 @@ if target != noone
 	if target.object_index == ObjCard
 	{
 		var targetId = ds_list_find_index(global.currentDeck, target.id)
-		if instance_exists(global.currentDeck[| targetId]) && target == global.selectedCard
+		if (instance_exists(global.currentDeck[| targetId]) && target == global.selectedCard) || global.cardTakes > 0
 		{
 			global.selectedCard = noone
 		}
@@ -68,6 +68,24 @@ if target != noone
 				else if global.selectedCard.cardType == 7
 				{
 					//hermit
+					for (var j = 0; j < 3; j++)
+					{
+						var targets = ds_list_create()
+						for (var i = 0; i < ds_list_size(global.oppDeck); i++)
+						{
+							var currentInstance = global.oppDeck[| i]
+							if (instance_exists(currentInstance) && !currentInstance.flipped)
+							{
+								ds_list_add(targets, currentInstance)
+							}
+						}
+						if ds_list_size(targets) > 0
+						{
+							var currentInstance = targets[| irandom(ds_list_size(targets) - 1)]
+							ScrFlipCard(currentInstance, true)
+						}
+						ds_list_destroy(targets)
+					}
 				}
 				else if global.selectedCard.cardType == 5
 				{
@@ -91,26 +109,8 @@ if target != noone
 				else if global.selectedCard.cardType == 4
 				{
 					//raccoon
-					//the following code flips a random enemy card
-					var targets = ds_list_create()
-					for (var i = 0; i < ds_list_size(global.oppDeck); i++)
-					{
-						var currentInstance = global.oppDeck[| i]
-						if (instance_exists(currentInstance) && !currentInstance.flipped)
-						{
-							ds_list_add(targets, currentInstance)
-						}
-					}
-					if ds_list_size(targets) > 0
-					{
-						var currentInstance = targets[| irandom(ds_list_size(targets) - 1)]
-						with (currentInstance) {
-							flipped = false
-							sprite_index = SprCards
-							image_index = cardType
-						}
-					}
-					ds_list_destroy(targets)
+					global.cardTakes += 1
+					
 				}
 				else if global.selectedCard.cardType == 13
 				{
@@ -157,6 +157,17 @@ if target != noone
 					audio_play_sound(SndBoo, 10, false)
 					global.yourTurn = false
 					ScrDiscardToDeck()
+					for (var i = 0; i < array_length(global.cardFlipDecay); i++)
+					{
+						global.cardFlipDecay[i][1]--
+						if global.cardFlipDecay[i][1] <= 0
+						{
+							ScrFlipCard(global.cardFlipDecay[i][0], false)
+							array_delete(global.cardFlipDecay, i, 1)
+							i--
+						}
+					}
+					show_debug_message(string(global.cardFlipDecay))
 				}
 			}
 			else
@@ -176,26 +187,17 @@ if target != noone
 	}
 	else 
 	{	
-		global.selectedCard = noone
-		
-		if target.object_index == ObjOppCard
+		if target.object_index == ObjOppCard && global.cardTakes > 0
 		{
-			with (target)
-			{
-				if flipped
-				{
-					flipped = false	
-					sprite_index = SprBack
-					image_index = 0
-				}
-				else
-				{
-					flipped = true
-					sprite_index = SprCards
-					image_index = cardType
-
-				}
-			}
+			var card = instance_create_layer(target.x, target.y, "Instances", ObjCard, {cardType: target.cardType})
+			ds_list_add(global.currentDeck, card)
+			instance_destroy(target)
+			ds_list_delete(global.oppDeck, ds_list_find_index(global.oppDeck, target))
+			global.cardTakes -= 1
+		}
+		else
+		{
+			global.selectedCard = noone
 		}
 	}
 }
