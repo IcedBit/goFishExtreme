@@ -37,7 +37,7 @@ if target != noone
 			{
 				if global.selectedCard.cardType == 2
 				{
-					//rubic cube
+					//rubic cube (unused)
 					ScrShuffleDeck()
 				}
 				else if global.selectedCard.cardType == 6
@@ -59,7 +59,7 @@ if target != noone
 								var currentInstance = global.currentDeck[| irandom(ds_list_size(global.currentDeck) - 1)]
 								if (currentInstance != global.selectedCard)
 								{
-									ScrDiscardCard(currentInstance)
+									ScrDiscardCard(currentInstance, global.currentDeck)
 								}
 							}
 						}
@@ -79,7 +79,7 @@ if target != noone
 							var currentInstance = global.currentDeck[| irandom(ds_list_size(global.currentDeck) - 1)]
 							if (currentInstance != global.selectedCard)
 							{
-								ScrDiscardCard(currentInstance)
+								ScrDiscardCard(currentInstance, global.currentDeck)
 							}
 						}
 					}
@@ -91,8 +91,48 @@ if target != noone
 				else if global.selectedCard.cardType == 4
 				{
 					//raccoon
+					//the following code flips a random enemy card
+					var targets = ds_list_create()
+					for (var i = 0; i < ds_list_size(global.oppDeck); i++)
+					{
+						var currentInstance = global.oppDeck[| i]
+						if (instance_exists(currentInstance) && !currentInstance.flipped)
+						{
+							ds_list_add(targets, currentInstance)
+						}
+					}
+					if ds_list_size(targets) > 0
+					{
+						var currentInstance = targets[| irandom(ds_list_size(targets) - 1)]
+						with (currentInstance) {
+							flipped = false
+							sprite_index = SprCards
+							image_index = cardType
+						}
+					}
+					ds_list_destroy(targets)
 				}
-				ScrDiscardCard(global.selectedCard)
+				else if global.selectedCard.cardType == 13
+				{
+					//gun
+					for (var i = 0; i < 2; i++)
+					{
+						if ds_list_size(global.oppDeck) > 0
+						{
+							ScrDiscardCard(global.oppDeck[| irandom(ds_list_size(global.oppDeck) - 1)], global.oppDeck)
+						}
+					}
+				}
+				else if global.selectedCard.cardType == 8
+				{
+					//credit card
+					for (var i = 0; i < 2; i++)
+					{
+						ScrDrawPlayer()
+					}
+					
+				}
+				ScrDiscardCard(global.selectedCard, global.currentDeck)
 			}
 		}
 		else if buttonPressed == 0
