@@ -18,11 +18,15 @@ function ScrFindCard(targetType, user, taken, uList, tList){
 	if !ds_list_empty(target)
 	{
 		for (var i = 0; i < ds_list_size(target); i++)
-		{
+		{	
 			with (ds_list_find_value(target, i))
 			{
 				var card = instance_create_layer(x, y, "Instances", user, {cardType: cardType})
 				ds_list_add(uList, card)
+				if global.selectedCard == self
+				{
+					global.selectedCard = noone
+				}	
 				ds_list_delete(tList, ds_list_find_index(tList, self.id))
 				instance_destroy()	
 			}

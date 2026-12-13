@@ -24,6 +24,7 @@ if target != noone
 		else
 		{
 			global.selectedCard = target.id
+			ObjCardTexts.image_index = global.selectedCard.cardType
 		}
 		
 	}

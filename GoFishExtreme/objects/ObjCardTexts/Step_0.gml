@@ -1,4 +1,4 @@
-if global.selectedCard == noone
+if global.selectedCard == noone || !global.yourTurn
 {
 	vis = false
 	x = -999
@@ -12,7 +12,7 @@ else
 		x = global.selectedCard.x
 		y = global.selectedCard.y
 	}
-	image_index = global.selectedCard.cardType
+	if global.selectedCard != noone {}
 	y -= (y - (global.selectedCard.y - 100)) * 0.1
 	x -= (x - global.selectedCard.x) * 0.2
 }
