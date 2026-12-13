@@ -6,6 +6,43 @@
 	//{
 	//	offset = max(0, 25-point_distance(x, y, mouse_x, mouse_y)/4)
 	//}
+if ds_exists(global.oppDeck, ds_type_list)
+{
+	var list = global.oppDeck //ds_list_create()
+	var filter = ds_list_size(list) //instance_position_list(mouse_x, mouse_y, all, list, false)
+	var target = noone
+	var targetDepth = infinity
+	for (var i = 0; i < filter; i++)
+	{
+		var currentInstance = list[| i]
+		if (currentInstance.depth < targetDepth && position_meeting(mouse_x, mouse_y, currentInstance))
+		{
+			targetDepth = currentInstance.depth
+			target = currentInstance
+		}
+	}
+	//ds_list_destroy(list)
+	for (var i = 0; i < ds_list_size(global.oppDeck); i++)
+	{
+		var currentInstance = global.oppDeck[| i]
+		if global.cardTakes <= 0
+		{
+			currentInstance.offset = 0
+		}
+		else
+		{
+			currentInstance.offset = max(0, 25-point_distance(currentInstance.x, currentInstance.y, mouse_x, mouse_y)/4)
+		}
+	}
+	if target != noone
+	{
+		var targetId = ds_list_find_index(global.oppDeck, target.id)
+		if instance_exists(global.oppDeck[| targetId]) and global.cardTakes > 0
+		{
+			global.oppDeck[| targetId].offset = 25
+		}
+	}
+}
 if ds_exists(global.currentDeck, ds_type_list)
 {
 	var list = global.currentDeck //ds_list_create()
@@ -25,12 +62,19 @@ if ds_exists(global.currentDeck, ds_type_list)
 	for (var i = 0; i < ds_list_size(global.currentDeck); i++)
 	{
 		var currentInstance = global.currentDeck[| i]
-		currentInstance.offset = max(0, 25-point_distance(currentInstance.x, currentInstance.y, mouse_x, mouse_y)/4)
+		if global.cardTakes > 0
+		{
+			currentInstance.offset = 0
+		}
+		else
+		{
+			currentInstance.offset = max(0, 25-point_distance(currentInstance.x, currentInstance.y, mouse_x, mouse_y)/4)
+		}
 	}
 	if target != noone
 	{
 		var targetId = ds_list_find_index(global.currentDeck, target.id)
-		if instance_exists(global.currentDeck[| targetId])
+		if instance_exists(global.currentDeck[| targetId]) and global.cardTakes <= 0
 		{
 			global.currentDeck[| targetId].offset = 25
 		}

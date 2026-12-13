@@ -1,4 +1,5 @@
 cardId = ds_list_find_index(global.oppDeck, id)
+time += 1
 if cardId == -1
 {
 	show_debug_message("CARD " + string(id) + " COULD NOT BE FOUND")
