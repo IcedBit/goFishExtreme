@@ -6,12 +6,22 @@ if global.selectedCard == noone || !global.yourTurn
 }
 else
 {
-	if !vis
+	var car = global.selectedCard.cardType
+	if car == 4 || car == 7 || car == 5 || car == 6 || car == 13 || car == 8 || buttonId != 2
 	{
-		vis = true
-		x = global.selectedCard.x
-		y = global.selectedCard.y
+		if !vis
+		{
+			vis = true
+			x = global.selectedCard.x
+			y = global.selectedCard.y
+		}
+		y -= (y - (global.selectedCard.y - 150)) * 0.1
+		x -= (x - (global.selectedCard.x - 150 * (buttonId - 1))) * 0.2
 	}
-	y -= (y - (global.selectedCard.y - 150)) * 0.1
-	x -= (x - (global.selectedCard.x - 100 * (buttonId - 1))) * 0.2
+	else
+	{
+		vis = false
+		x = -999
+		y = -999
+	}
 }

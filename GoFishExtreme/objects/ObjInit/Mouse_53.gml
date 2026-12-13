@@ -114,6 +114,16 @@ if target != noone
 				else {global.yourTurn = false}
 			}
 			array_push(global.memCardHad, [global.selectedCard.cardType, 5])
+			if !global.yourTurn
+			{
+				with (ObjFish)
+				{
+					image_index = 3
+					image_xscale = 1.2
+					image_yscale = 1.2
+					alarm[2] = 60	
+				}	
+			}
 		}
 		global.selectedCard = noone
 	}
