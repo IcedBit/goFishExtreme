@@ -1,1 +1,1 @@
-ScrDrawPlayer()
+//ScrDrawPlayer()
