@@ -110,7 +110,10 @@ if target != noone
 				else if global.selectedCard.cardType == 4
 				{
 					//raccoon
-					global.cardTakes += 1
+					if ds_list_size(global.oppDeck) > 0
+					{
+						global.cardTakes += 1
+					}
 					
 				}
 				else if global.selectedCard.cardType == 13
