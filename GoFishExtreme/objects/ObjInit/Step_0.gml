@@ -139,7 +139,7 @@ if ds_exists(global.currentDeck, ds_type_list)
 		if global.playScore > global.oppScore {room_goto(Room3)}
 		else {room_goto(Room4)}
 	}
-	if ds_list_size(global.deck) == 0 && array_length(global.discard) == 0
+	if array_length(global.deck) == 0 && array_length(global.discard) == 0
 	{
 		ScrDiscardToDeck()
 	}
